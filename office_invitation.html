@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta property="og:title" content="법률사무소 하이로 — 사무실 방문 초대">
+<meta property="og:description" content="따뜻한 차와 다과로 맞이하겠습니다 ☕">
+<title>법률사무소 하이로 — 사무실 방문 초대</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #f9f6f0;
+    --warm-white: #fdfbf8;
+    --beige: #ede8df;
+    --light-beige: #f3efe8;
+    --mid: #9e9890;
+    --dark: #3a3530;
+    --black: #1a1714;
+    --gold: #b8955a;
+    --gold-light: #d4af7a;
+    --sage: #7a8c78;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--black); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black);
+    min-height: 380px;
+    padding: 3.5rem 1.5rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 배경 텍스처 */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 20%, rgba(184,149,90,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(122,140,120,0.08) 0%, transparent 60%);
+  }
+
+  /* 장식 선 */
+  .hero-deco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero-deco::before {
+    content: '';
+    position: absolute;
+    top: 24px; left: 24px; right: 24px; bottom: 24px;
+    border: 0.5px solid rgba(184,149,90,0.2);
+    border-radius: 2px;
+  }
+  .hero-deco::after {
+    content: '';
+    position: absolute;
+    top: 30px; left: 30px; right: 30px; bottom: 30px;
+    border: 0.5px solid rgba(184,149,90,0.08);
+    border-radius: 2px;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.1s ease forwards;
+    position: relative;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '—';
+    margin: 0 8px;
+    opacity: 0.4;
+  }
+
+  .hero-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 1.25rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s ease forwards;
+    position: relative;
+  }
+
+  .hero-firm {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 0.6rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s ease forwards;
+    position: relative;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.35;
+    margin-bottom: 0.3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s ease forwards;
+    position: relative;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-divider {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 1.25rem auto;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s ease forwards;
+    position: relative;
+  }
+
+  .hero-date-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s ease forwards;
+    position: relative;
+  }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.04em;
+  }
+  .hero-pill-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); opacity: 0.6; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTIONS ── */
+  .section { padding: 2rem 1.5rem; border-bottom: 1px solid var(--beige); }
+  .section:last-of-type { border-bottom: none; }
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--mid);
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--beige); }
+
+  /* INFO ROWS */
+  .info-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 1rem; }
+  .info-row:last-child { margin-bottom: 0; }
+  .info-icon-wrap {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--light-beige);
+    border: 0.5px solid var(--beige);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 16px;
+  }
+  .info-main { font-size: 14px; font-weight: 500; color: var(--black); line-height: 1.45; }
+  .info-sub  { font-size: 12px; color: var(--mid); margin-top: 3px; }
+
+  /* 메시지 카드 */
+  .msg-card {
+    background: var(--warm-white);
+    border-radius: 14px;
+    border: 0.5px solid var(--beige);
+    padding: 1.5rem;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px;
+    color: var(--dark);
+    line-height: 2.1;
+    position: relative;
+  }
+  .msg-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    color: var(--gold-light);
+    opacity: 0.3;
+    position: absolute;
+    top: 0.5rem;
+    left: 1rem;
+    line-height: 1;
+  }
+
+  /* 지도 버튼 */
+  .map-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--warm-white);
+    border: 0.5px solid var(--beige);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: var(--black);
+    margin-top: 1rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .map-btn:hover { border-color: var(--gold); box-shadow: 0 2px 12px rgba(184,149,90,0.1); }
+  .map-btn-left { display: flex; align-items: center; gap: 12px; }
+  .map-btn-icon { width: 36px; height: 36px; border-radius: 10px; background: #03c75a; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .map-btn-label { font-size: 14px; font-weight: 500; }
+  .map-btn-sub   { font-size: 12px; color: var(--mid); margin-top: 2px; }
+  .map-arrow { font-size: 16px; color: var(--mid); }
+
+  /* RSVP */
+  .rsvp-wrap { padding: 2rem 1.5rem; }
+  .rsvp-title { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 400; margin-bottom: 0.25rem; }
+  .rsvp-sub   { font-size: 13px; color: var(--mid); margin-bottom: 1.5rem; line-height: 1.6; }
+
+  .form-group { margin-bottom: 0.85rem; }
+  .form-label { font-size: 11px; letter-spacing: 0.08em; color: var(--mid); margin-bottom: 0.4rem; display: block; }
+  input[type=text], input[type=tel], input[type=time], textarea, select {
+    width: 100%; padding: 10px 12px;
+    border: 0.5px solid var(--beige);
+    border-radius: 10px;
+    background: var(--warm-white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--black);
+    outline: none; transition: border-color 0.15s;
+    -webkit-appearance: none; appearance: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+  textarea { resize: none; height: 75px; }
+
+  /* 날짜 선택 버튼 */
+  .date-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 0.85rem; }
+  .date-btn {
+    padding: 10px 6px;
+    border-radius: 10px;
+    border: 0.5px solid var(--beige);
+    background: var(--warm-white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; color: var(--dark);
+    cursor: pointer; transition: all 0.15s;
+    text-align: center; line-height: 1.4;
+  }
+  .date-btn .db-day { font-size: 11px; color: var(--mid); display: block; margin-bottom: 2px; }
+  .date-btn:hover { border-color: var(--gold); }
+  .date-btn.active { background: var(--black); border-color: var(--black); color: #fff; }
+  .date-btn.active .db-day { color: rgba(255,255,255,0.5); }
+
+  .submit-btn {
+    width: 100%; padding: 1rem;
+    background: var(--black); color: #fff;
+    border: none; border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500;
+    cursor: pointer; margin-top: 0.5rem;
+    letter-spacing: 0.03em; transition: opacity 0.15s;
+  }
+  .submit-btn:hover { opacity: 0.82; }
+  .submit-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* SUCCESS */
+  .success-wrap { padding: 3rem 1.5rem; text-align: center; display: none; }
+  .success-circle {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem; font-size: 26px; color: #fff;
+  }
+  .success-title { font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 400; margin-bottom: 0.4rem; }
+  .success-sub   { font-size: 14px; color: var(--mid); line-height: 1.7; }
+
+  /* FOOTER */
+  .footer { background: var(--black); padding: 2rem 1.5rem; text-align: center; }
+  .footer-text { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.14em; }
+
+  /* 골드 라인 구분자 */
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-light), transparent);
+    opacity: 0.3;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-deco"></div>
+  <p class="hero-eyebrow">Private Visit</p>
+  <span class="hero-icon">☕</span>
+  <p class="hero-firm">법률사무소 하이로 · HIGH LAW</p>
+  <h1 class="hero-title">사무실 방문<br><em>초대장</em></h1>
+  <div class="hero-divider"></div>
+  <div class="hero-date-row">
+    <div class="hero-pill">
+      <span class="hero-pill-dot"></span>
+      6월 16일(화) — 6월 18일(목)
+      <span class="hero-pill-dot"></span>
+    </div>
+    <div class="hero-pill">
+      <span class="hero-pill-dot"></span>
+      오후 1시 — 오후 6시
+      <span class="hero-pill-dot"></span>
+    </div>
+  </div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- 인사말 -->
+<div class="section">
+  <p class="section-label">인사말</p>
+  <div class="msg-card">
+    안녕하십니까, 법률사무소 하이로(High_Law)입니다.<br><br>
+    이번에 저희 하이로가 새로운 보금자리를 마련하여 문을 열게 되었습니다.<br><br>
+    평소 고마웠던 분들을 먼저 모시고, 새로 꾸민 공간에서 <strong>따뜻한 차와 다과</strong>를 대접해 드리고자 합니다.<br><br>
+    편하신 시간에 부담 없이 놀러 오셔서 저희 공간도 둘러보시고, 함께 편안한 담소를 나눌 수 있다면 큰 기쁨이겠습니다.
+  </div>
+</div>
+
+<!-- 방문 안내 -->
+<div class="section">
+  <p class="section-label">방문 안내</p>
+  <div class="info-row">
+    <div class="info-icon-wrap">📅</div>
+    <div>
+      <p class="info-main">6월 16일(화) · 17일(수) · 18일(목)</p>
+      <p class="info-sub">오후 1시 — 오후 6시</p>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon-wrap">🏢</div>
+    <div>
+      <p class="info-main">강남구 테헤란로 141, 15층</p>
+      <p class="info-sub">법률사무소 하이로</p>
+    </div>
+  </div>
+  <div class="info-row" style="margin-bottom:0.75rem;">
+    <div class="info-icon-wrap">☕</div>
+    <div>
+      <p class="info-main">따뜻한 차와 다과 준비</p>
+      <p class="info-sub">방문 전 예정 시간을 알려주시면 더욱 잘 맞이하겠습니다</p>
+    </div>
+  </div>
+  <a class="map-btn" href="https://map.naver.com/p/entry/place/2029221798?placePath=/home?from=map&fromPanelNum=1&additionalHeight=76&timestamp=202605281700&locale=ko&svcName=map_pcv5&c=15.00,0,0,0,dh" target="_blank" rel="noopener">
+    <div class="map-btn-left">
+      <div class="map-btn-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="white"/></svg>
+      </div>
+      <div>
+        <p class="map-btn-label">네이버 지도로 보기</p>
+        <p class="map-btn-sub">법률사무소 하이로</p>
+      </div>
+    </div>
+    <span class="map-arrow">→</span>
+  </a>
+</div>
+
+<!-- 방문 예약 -->
+<div id="rsvp-area" class="rsvp-wrap">
+  <p class="rsvp-title">방문 예정 알려주세요</p>
+  <p class="rsvp-sub">방문 날짜와 시간을 미리 알려주시면<br>더욱 정성껏 맞이하겠습니다 😊</p>
+
+  <!-- 날짜 선택 -->
+  <p class="form-label">방문 날짜 *</p>
+  <div class="date-grid">
+    <button class="date-btn" id="d-16" onclick="selectDate('16')">
+      <span class="db-day">화요일</span>6월 16일
+    </button>
+    <button class="date-btn" id="d-17" onclick="selectDate('17')">
+      <span class="db-day">수요일</span>6월 17일
+    </button>
+    <button class="date-btn" id="d-18" onclick="selectDate('18')">
+      <span class="db-day">목요일</span>6월 18일
+    </button>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">방문 예정 시간 *</label>
+    <input type="time" id="inp-time" min="13:00" max="18:00" />
+    <p style="font-size:11px;color:var(--mid);margin-top:4px;">오후 1시 — 오후 6시 사이</p>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">성함 *</label>
+    <input type="text" id="inp-name" placeholder="성함을 입력해주세요" />
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">소속</label>
+    <input type="text" id="inp-org" placeholder="회사 / 단체 / 직업 등" />
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">연락처</label>
+    <input type="tel" id="inp-phone" placeholder="010-0000-0000" inputmode="numeric" maxlength="13" oninput="formatPhone(this)" />
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">동반 인원 (본인 포함)</label>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:2px;">
+      <button onclick="changeCount(-1)" style="width:36px;height:36px;border-radius:10px;border:0.5px solid var(--beige);background:var(--warm-white);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;">−</button>
+      <span id="count-display" style="font-size:18px;font-weight:500;min-width:28px;text-align:center;">1</span>
+      <button onclick="changeCount(1)" style="width:36px;height:36px;border-radius:10px;border:0.5px solid var(--beige);background:var(--warm-white);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>
+      <span style="font-size:13px;color:var(--mid);">명</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">한마디 (선택)</label>
+    <textarea id="inp-msg" placeholder="전하고 싶은 말씀이 있으시면 자유롭게 남겨주세요"></textarea>
+  </div>
+
+  <button class="submit-btn" onclick="submitRSVP()">방문 예정 전달하기</button>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-wrap" id="success-wrap">
+  <div class="success-circle">☕</div>
+  <p class="success-title">감사합니다!</p>
+  <p class="success-sub" id="success-sub">방문 예정이 전달되었습니다.<br>따뜻하게 맞이하겠습니다 😊</p>
+</div>
+
+<div class="footer">
+  <p class="footer-text">법률사무소 하이로 · HIGH LAW</p>
+</div>
+
+<script>
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwhkjGmbZLSpHF2XvQRXhiTLvVyp09RGMI_r5R8fJppn95IJrclU-N7Bn0TRXEearOTCg/exec';
+  var selectedDate = null;
+  var guestCount = 1;
+
+  function selectDate(d) {
+    selectedDate = d;
+    ['16','17','18'].forEach(function(n) {
+      document.getElementById('d-'+n).className = 'date-btn' + (n === d ? ' active' : '');
+    });
+  }
+
+  function changeCount(d) {
+    guestCount = Math.max(1, Math.min(20, guestCount + d));
+    document.getElementById('count-display').textContent = guestCount;
+  }
+
+  function formatPhone(el) {
+    var v = el.value.replace(/\D/g, '').slice(0, 11);
+    if (v.length <= 3) el.value = v;
+    else if (v.length <= 7) el.value = v.slice(0,3) + '-' + v.slice(3);
+    else el.value = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7);
+  }
+
+  function submitRSVP() {
+    var name = document.getElementById('inp-name').value.trim();
+    var time = document.getElementById('inp-time').value;
+
+    if (!selectedDate) { alert('방문 날짜를 선택해주세요.'); return; }
+    if (!name)         { alert('성함을 입력해주세요.'); return; }
+    if (!time)         { alert('방문 예정 시간을 입력해주세요.'); return; }
+
+    var btn = document.querySelector('.submit-btn');
+    btn.disabled = true;
+    btn.textContent = '전송 중...';
+
+    // 시간 포맷 변환 (13:30 → 오후 1:30)
+    var h = parseInt(time.split(':')[0]);
+    var m = time.split(':')[1];
+    var ampm = h >= 12 ? '오후' : '오전';
+    var h12 = h > 12 ? h - 12 : h;
+    var timeStr = ampm + ' ' + h12 + ':' + m;
+
+    var dateStr = '6월 ' + selectedDate + '일';
+    var dateMap = {'16':'화요일','17':'수요일','18':'목요일'};
+
+    var payload = {
+      sheet:  'office_visit',
+      attend: 'visit',
+      name:   name,
+      org:    document.getElementById('inp-org').value.trim(),
+      phone:  document.getElementById('inp-phone').value.trim(),
+      guests: guestCount,
+      msg:    document.getElementById('inp-msg').value.trim(),
+      visit_date: dateStr + ' (' + dateMap[selectedDate] + ')',
+      visit_time: timeStr
+    };
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function() { showSuccess(name, dateStr, timeStr); })
+    .catch(function() { showSuccess(name, dateStr, timeStr); });
+  }
+
+  function showSuccess(name, date, time) {
+    document.getElementById('rsvp-area').style.display    = 'none';
+    document.getElementById('success-wrap').style.display = 'block';
+    document.getElementById('success-sub').textContent =
+      date + ' ' + time + '에\n' + name + '님 방문 예정이 전달되었습니다.\n따뜻하게 맞이하겠습니다 😊';
+  }
+</script>
+</body>
+</html>
