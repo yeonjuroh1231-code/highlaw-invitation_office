@@ -393,7 +393,20 @@
 
   <div class="form-group">
     <label class="form-label">방문 예정 시간 *</label>
-    <input type="time" id="inp-time" min="13:00" max="18:00" />
+    <select id="inp-time">
+      <option value="">시간을 선택해주세요</option>
+      <option value="13:00">오후 1:00</option>
+      <option value="13:30">오후 1:30</option>
+      <option value="14:00">오후 2:00</option>
+      <option value="14:30">오후 2:30</option>
+      <option value="15:00">오후 3:00</option>
+      <option value="15:30">오후 3:30</option>
+      <option value="16:00">오후 4:00</option>
+      <option value="16:30">오후 4:30</option>
+      <option value="17:00">오후 5:00</option>
+      <option value="17:30">오후 5:30</option>
+      <option value="18:00">오후 6:00</option>
+    </select>
     <p style="font-size:11px;color:var(--mid);margin-top:4px;">오후 1시 — 오후 6시 사이</p>
   </div>
 
@@ -442,7 +455,7 @@
 </div>
 
 <script>
-  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxp5Lg33Azj_LisxmwSfPgHlj6YevvZ9npPcAXNqd8lajmHt8NK837C1Pipe4tbgrTvQQ/exec';
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlKESWxNdoUZFmUaHVZCwZIe8t_jMpUR1-AfnJhKYPYvGglLXawub8Mq-MoRSG5aMd/exec';
   var selectedDate = null;
   var guestCount = 1;
 
